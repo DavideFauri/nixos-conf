@@ -19,6 +19,9 @@
 
     # Exportable configuration for Actual server
     ../nixosModules/actual.nix
+
+    # Exportable configuration for Guacamole server
+    ../nixosModules/guacamole.nix
   ];
 
   environment.systemPackages = with pkgs; [
@@ -82,6 +85,15 @@
     api_port = 8402;
     web_port = 8403;
     dynamic_domain = "smos.fauri.eu";
+  };
+
+  my-guacamole = {
+    enable = true;
+    is_gateway = true;
+    listen_port = 8228;
+    dynamic_domain = "guac.fauri.eu";
+  };
+
   };
 
   # Bootloader
