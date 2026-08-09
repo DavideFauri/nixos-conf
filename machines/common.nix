@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, config, inputs, ... }:
 
 {
   nix.settings.experimental-features = [
@@ -52,15 +52,22 @@
   };
 
   # ****** USERS ******
-  users.users = {
-    davide = {
+  sops.secrets."users/davide/pass" = { neededForUsers = true; }; # https://github.com/mic92/sops-nix#setting-a-users-password
+  sops.secrets."users/davide/public-key" = { neededForUsers = true; };
+
+  users = {
+    mutableUsers = false; # disallow creation of new users via nixos-rebuild switch, only allow via flake.nix
+
+    users.davide = {
       isNormalUser = true;
       description = "Davide";
+      hashedPasswordFile = config.sops.secrets."users/davide/pass".path;
+      openssh.authorizedKeys.keyFiles = [ config.sops.secrets."users/davide/public-key".path ];
+      shell = pkgs.fish;
       extraGroups = [
         "networkmanager" # can configure the network
         "wheel" # can use sudo to perform root tasks
       ];
-      shell = pkgs.fish;
     };
   };
 
@@ -72,8 +79,9 @@
   # ****** SSH ACCESS ******
   services.openssh = {
     enable = true;
+    authorizedKeysInHomedir = false; #if false, disable usage of $HOME/.shh/authorized_keys file. Only rely on users.users.<name>.openssh.authorizedKeys.keys
     settings = {
-      PermitRootLogin = "yes";
+      PermitRootLogin = "no"; # root can login only via interactive keyboard
     };
   };
 
