@@ -39,7 +39,6 @@
     , nixpkgs
     , nixpkgs-unstable
     , home-manager
-    , smos
     , ...
     }@inputs:
     let
@@ -66,7 +65,9 @@
         figaro = nixpkgs.lib.nixosSystem {
 
           specialArgs = {
-            inherit inputs; # expose flake inputs
+            inherit inputs system; # expose flake inputs
+            home-manager = inputs.home-manager.nixosModules.home-manager;
+            sops = inputs.sops-nix.nixosModules.sops;
             smos = inputs.smos.nixosModules.${system}.default;
           };
 

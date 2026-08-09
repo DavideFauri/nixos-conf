@@ -11,7 +11,7 @@
   environment.systemPackages = with pkgs; [
     home-manager
     git
-    sops # secrets management
+    #sops # secrets management
 
     htop
     nethogs

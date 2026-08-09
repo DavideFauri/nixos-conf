@@ -14,7 +14,7 @@ let
 in
 {
   imports = [
-    smos # see the main flake.nix for how I expose the package
+    smos
   ];
 
   home.packages = [
@@ -167,18 +167,18 @@ in
       '';
     };
 
-    # ------- WORKBENCH ---
-    # bash version
+    # ------- WORKBENCH -------
     smboard = {
       description = "With tmux, open a multi-pane workbench: intray, a shell, smos, and a self-updating list of pending tasks";
-      body =
-        if config.programs.fish.enable then ''
+      body = ''
           tmux kill-server
           tmux new-session \; send-keys 'while true; clear; smk; sleep 15s; end' C-m \; split-window -v \; send-keys 'smos' C-m \; split-window -h \; send-keys 'while true; clear; in; sleep 30s; end' C-m \; split-window -v \; 
-        '' else ''
-          tmux kill-server
-          tmux new-session \; send-keys 'while true; do clear; smos-query work; sleep 15s; done' Enter \; split-window -v \; send-keys 'smos' Enter \; split-window -h \; send-keys 'while true; do intray review; clear; sleep 30; done' Enter \; split-window -v \;
         '';
     };
+
+    # for bash:
+    #    ''
+    #      tmux attach-session -t smboard || tmux new-session -s smboard \; send-keys 'while true; do clear; smos-query work; sleep 15s; done' Enter \; split-window -v \; send-keys 'smos' Enter \; split-window -h \; send-keys 'while true; do intray review; clear; sleep 30; done' Enter \; split-window -v \;
+    #    ''
   };
 }

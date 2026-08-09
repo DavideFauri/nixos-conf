@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... } @ args:
+{ pkgs, inputs, system, ... }:
 
 {
   networking.hostName = "figaro";
@@ -92,8 +92,21 @@
     is_gateway = true;
     listen_port = 8228;
     dynamic_domain = "guac.fauri.eu";
+    runAtLogin = [
+      "if [[ $- =~ i ]] && [[ -z \"$TMUX\" ]] && [[ -n \"$SSH_TTY\" ]]; then"
+      "tmux attach-session -t smboard || tmux new-session -s smboard \\; send-keys 'while true; do clear; smos-query work; sleep 15s; done' Enter \\; split-window -v \\; send-keys 'smos' Enter \\; split-window -h \\; send-keys 'while true; do intray review; clear; sleep 30; done' Enter \\; split-window -v \\;"
+      "fi"
+    ];
   };
 
+  # import smos home module for guacamole user
+  home-manager.extraSpecialArgs = {
+    intray = inputs.intray.packages.${system}.default;
+    smos = inputs.smos.homeManagerModules.${system}.default;
+  };
+  home-manager.users.guacamole = {
+    imports = [ ../homeModules/smos.nix ];
+    programs.smos.workflowDir = "/home/guacamole/.smos";
   };
 
   # Bootloader
