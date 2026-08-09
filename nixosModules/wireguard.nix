@@ -97,12 +97,10 @@
     };
 
     # ****** SECRETS ******
-    sops.secrets."wireguard/server-key" = { };
-
-    # since the service uses dynamic users, this is a trick
-    #    systemd.services.wireguard.serviceConfig.LoadCredential = [
-    #      "server-key:${config.sops.secrets."wireguard/server-key".path}"
-    #    ];
+    sops.secrets."wireguard/server-key" = {
+      #owner = ""; TODO: find the owner of the wireguard service
+      #restartUnits = []; TODO: find the names of all the services that need this key
+    };
 
     # ****** SUPPORTING PACKAGES ******
     environment.systemPackages = with pkgs; [

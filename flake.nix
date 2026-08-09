@@ -87,9 +87,9 @@
 
           #exposing particular inputs to the below module structure
           extraSpecialArgs = {
+            comfyUi = inputs.comfy-ui.packages.${system};
             intray = inputs.intray.packages.${system}.default;
             smos = inputs.smos.homeManagerModules.${system}.default;
-            comfyUi = inputs.comfy-ui.packages.${system};
           };
 
           modules = [

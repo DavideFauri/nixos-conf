@@ -38,6 +38,8 @@
   };
 
   config = lib.mkIf config.my-smos-server.enable {
+
+    # ****** API AND WEB SERVER ******
     services.smos.production = {
       enable = true;
       api-server = {

@@ -171,9 +171,9 @@ in
     smboard = {
       description = "With tmux, open a multi-pane workbench: intray, a shell, smos, and a self-updating list of pending tasks";
       body = ''
-          tmux kill-server
-          tmux new-session \; send-keys 'while true; clear; smk; sleep 15s; end' C-m \; split-window -v \; send-keys 'smos' C-m \; split-window -h \; send-keys 'while true; clear; in; sleep 30s; end' C-m \; split-window -v \; 
-        '';
+        tmux kill-server
+        tmux new-session \; send-keys 'while true; clear; smk; sleep 15s; end' C-m \; split-window -v \; send-keys 'smos' C-m \; split-window -h \; send-keys 'while true; clear; in; sleep 30s; end' C-m \; split-window -v \; 
+      '';
     };
 
     # for bash:

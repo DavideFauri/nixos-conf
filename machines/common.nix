@@ -45,8 +45,8 @@
       isNormalUser = true;
       description = "Davide";
       extraGroups = [
-        "networkmanager"
-        "wheel"
+        "networkmanager" # can configure the network
+        "wheel" # can use sudo to perform root tasks
       ];
       shell = pkgs.fish;
     };
@@ -78,7 +78,7 @@
 
     flags = [
       "--impure"
-      "--recreate-lock-file" # Deprecated, but maybe they introduce it again https://discourse.nixos.org/t/best-practices-for-auto-upgrades-of-flake-enabled-nixos-systems/31255/18
+      #      "--recreate-lock-file" # Deprecated, but maybe they introduce it again https://discourse.nixos.org/t/best-practices-for-auto-upgrades-of-flake-enabled-nixos-systems/31255/18
     ];
   };
 
