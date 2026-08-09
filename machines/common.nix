@@ -18,17 +18,29 @@
     tree
     curl
     tmux
+
+    cachix #to avoid recompiling program, ex. smos, intray, etc. https://docs.smos.online/installation/nixos
   ];
 
   programs = {
     fish.enable = true;
   };
 
-
-  # ****** SECRETS ******
+  # ****** NIXOS MODULES ******
   imports = [
     inputs.sops-nix.nixosModules.sops
+    inputs.home-manager.nixosModules.home-manager
   ];
+
+  # ****** CACHIX CONFIGURATION ******
+  nix.settings.substituters = [
+    "https://smos.cachix.org"
+  ];
+  nix.settings.trusted-public-keys = [
+    "smos.cachix.org-1:YOs/tLEliRoyhx7PnNw36cw2Zvbw5R0ASZaUlpUv+yM="
+  ];
+
+  # ****** SECRETS ******
   sops = {
     defaultSopsFile = ../secrets/secrets.yaml;
     validateSopsFiles = false;
