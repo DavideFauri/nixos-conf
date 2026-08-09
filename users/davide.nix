@@ -28,14 +28,14 @@ in
     android-tools # Apparently I need to 'sudo (which adb) devices
     scrcpy
     adb-sync
+    #waydroid
+    #waydroid-helper
 
     # Apps
     keepass
     maestral
     maestral-gui # dropbox client
     deluge
-    libreoffice-fresh
-    freeplane
     # chromium
     zoom-us
     unstable.wealthfolio
@@ -43,11 +43,11 @@ in
     # Media - Video
     yt-dlp # download youtube
     catt # stream to chromecast
-    stremio-linux-shell
+    #stremio-linux-shell
     vlc
     obs-studio
     handbrake
-    davinci-resolve
+    #davinci-resolve
 
     # Media - Image
     gthumb
@@ -74,6 +74,10 @@ in
     hieroglyphic
     tex-fmt # LaTeX formatter
     pandoc
+    libreoffice
+    hunspell
+    hunspellDicts.it_IT
+
 
     # AI stuff
     #    ollama
@@ -81,8 +85,6 @@ in
     # Development
     gh
     vscode
-    waydroid
-    waydroid-helper
     #cargo
     #    julia
     #    unstable.haskellPackages.ghcup # does not work

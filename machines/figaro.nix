@@ -24,6 +24,8 @@
     ../nixosModules/guacamole.nix
   ];
 
+  hardware.inputmodule.enable = true;
+
   environment.systemPackages = with pkgs; [
     kitty # default terminal for hyperland, that's why I'm installing it here and not in home manager
     gnomeExtensions.tray-icons-reloaded
@@ -35,8 +37,9 @@
 
     nvtopPackages.amd
     inputmodule-control # LED framework lights
+    framework-tool
+    framework-tool-tui
   ];
-
   nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ]; # needed for nixd when using flakes
 
   programs = {
@@ -179,6 +182,12 @@
   #  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # ****** SERVICES ******
+
+  # Fix (maybe? dunno) screen brightness control on Framework
+  hardware.acpilight.enable = true;
+
+  # Enable fingerprint auth
+  services.fprintd.enable = true;
 
   # Enable the OpenSSH daemon.
   services.openssh = {
