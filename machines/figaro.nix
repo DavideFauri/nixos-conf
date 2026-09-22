@@ -74,6 +74,10 @@
     use_hardware = true;
   };
 
+  # ****** FIX UNTIL 26.11 ******
+  services.immich.package = inputs.nixpkgs-unstable.legacyPackages.${system}.immich;
+  # ****** END OF FIX ******
+
   my-actual = {
     enable = true;
     listen_port = 5006;
@@ -196,12 +200,6 @@
       AllowUsers = [ "davide" ];
     };
   };
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
 
   # Bluetooth
   hardware.bluetooth.enable = true;
