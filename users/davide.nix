@@ -43,7 +43,7 @@ in
     # Media - Video
     yt-dlp # download youtube
     catt # stream to chromecast
-    #stremio-linux-shell
+    stremio-linux-shell
     vlc
     obs-studio
     handbrake
