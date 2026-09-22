@@ -104,6 +104,8 @@
 
   nix.settings.auto-optimise-store = true;
 
+  # I believe that this only cleans up SYSTEM packages. For Home-manager packages, another one is required
+  # For example, I need to run BOTH "sudo nix-collect-garbage -d" and "nix-collect-garbage -d"
   nix.gc = {
     automatic = true;
     dates = "weekly";
