@@ -75,7 +75,7 @@
   };
 
   # ****** FIX UNTIL 26.11 ******
-  services.immich.package = inputs.nixpkgs-unstable.legacyPackages.${system}.immich;
+  #services.immich.package = inputs.nixpkgs-unstable.legacyPackages.${system}.immich;
   # ****** END OF FIX ******
 
   my-actual = {
