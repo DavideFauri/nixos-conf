@@ -124,7 +124,7 @@
     };
     efi.canTouchEfiVariables = true;
   };
-  boot.initrd.systemd.enable = true;
+  #boot.initrd.systemd.enable = true; # removed in 26.11
 
   # Networking
   networking = {

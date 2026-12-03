@@ -27,7 +27,7 @@ in
     # Android stuff
     android-tools # Apparently I need to 'sudo (which adb) devices
     scrcpy
-    adb-sync
+    better-adb-sync
     #waydroid
     #waydroid-helper
 
