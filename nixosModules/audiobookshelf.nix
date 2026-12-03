@@ -3,6 +3,14 @@
 , ...
 }:
 
+let
+  libraryFolder = config.my-audiobookshelf.library_folder;
+  parentFolders = path:
+    let
+      parent = builtins.dirOf path;
+    in
+    if parent == path || parent == "/" then [ ] else [ parent ] ++ parentFolders parent; # explicitly exclude root from recursion, I shouldn't mess with it
+in
 {
 
   imports = [
@@ -48,19 +56,29 @@
         openFirewall = true;
       };
 
-    systemd.tmpfiles.settings = {
-      "books-folder".${config.my-audiobookshelf.library_folder} = {
-        "A+" = {
-          user = "audiobookshelf";
-          argument = "rw";
+    # verify them with:
+    # > sudo su -s /run/current-system/sw/bin/fish audiobookshelf
+    # or with:
+    # getfacl [PATH]
+    # remove them with:
+    # setfacl -b -R [PATH] (deletes all ACLs recursively from the path)
+    systemd.tmpfiles.settings = lib.mkIf (libraryFolder != null) {
+      "books-folder" =
+        let
+          libraryPath = toString libraryFolder;
+          ancestors = lib.genAttrs (parentFolders libraryPath) (_: {
+            "a+".argument = "u:audiobookshelf:--X"; #capital X applies the execute bit to directories only (needed for path traversal)
+          });
+        in
+        ancestors // {
+          "${libraryPath}"."A+".argument = "u:audiobookshelf:rwX";
         };
-      };
     };
+    # NOTE: this trick assumes that the ACL mask on all the folders in the path is at least "--x". If it's not, then running getfacl
+    # would give a result of --> user:audiobookshelf:--x		#effective:---
+    # You can manually fix it with:
+    # > setfacl -m user:audiobookshelf:--X [PATH]
 
-    users.users.audiobookshelf.extraGroups = lib.mkIf config.my-audiobookshelf.use_hardware [
-      #"video"
-      #"render"
-    ];
 
     # ****** DYNAMIC DNS ******
     my-dyn-dns = lib.mkIf (config.my-audiobookshelf.dynamic_domain != null) {

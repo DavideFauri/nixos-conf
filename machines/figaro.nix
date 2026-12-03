@@ -22,6 +22,9 @@
 
     # Exportable configuration for Guacamole server
     ../nixosModules/guacamole.nix
+
+    # Exportable configuration for Audiobookshelf server
+    ../nixosModules/audiobookshelf.nix
   ];
 
   hardware.inputmodule.enable = true;
@@ -104,6 +107,12 @@
       "tmux attach-session -t smboard || tmux new-session -s smboard \\; send-keys 'while true; do clear; smos-query work; sleep 15s; done' Enter \\; split-window -v \\; send-keys 'smos' Enter \\; split-window -h \\; send-keys 'while true; do intray review; clear; sleep 30; done' Enter \\; split-window -v \\;"
       "fi"
     ];
+  };
+
+  my-audiobookshelf = {
+    enable = true;
+    listen_port = 8086;
+    library_folder = "/home/davide/Documents/Read"; #VERY much case sensitive!
   };
 
   # import smos home module for guacamole user

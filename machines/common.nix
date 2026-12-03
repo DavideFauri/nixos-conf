@@ -60,6 +60,7 @@
 
     users.davide = {
       isNormalUser = true;
+      homeMode = "0701"; # I need the execute bit on the home folder so it's traversable by services
       description = "Davide";
       hashedPasswordFile = config.sops.secrets."users/davide/pass".path;
       openssh.authorizedKeys.keyFiles = [ config.sops.secrets."users/davide/public-key".path ];
