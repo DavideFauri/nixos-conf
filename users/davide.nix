@@ -33,12 +33,11 @@ in
 
     # Apps
     keepass
-    maestral
+    maestral # when using "maestral autostart", remember to edit the file at $HOME/.local/share/systemd/user and use the alias "/home/[USERNAME]/.nix-profile/bin/maestral"
     maestral-gui # dropbox client
     deluge
     # chromium
     zoom-us
-    unstable.wealthfolio
 
     # Media - Video
     yt-dlp # download youtube
@@ -47,7 +46,7 @@ in
     vlc
     obs-studio
     handbrake
-    #davinci-resolve
+    davinci-resolve
 
     # Media - Image
     gthumb
