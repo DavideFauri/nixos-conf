@@ -25,11 +25,11 @@
 
     # self management
     smos = {
-      url = "github:NorfairKing/smos";
+      url = "github:DavideFauri/smos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     intray = {
-      url = "github:NorfairKing/intray";
+      url = "github:DavideFauri/intray";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
