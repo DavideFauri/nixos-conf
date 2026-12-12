@@ -84,9 +84,8 @@ in
     # Development
     gh
     vscode
-    #cargo
-    #    julia
-    #    unstable.haskellPackages.ghcup # does not work
+    claude-code
+    claude-monitor
 
     # Security
     #    maltego
