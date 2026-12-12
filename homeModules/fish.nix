@@ -42,10 +42,21 @@ in
     # To see how to build functions, see:
     # https://github.com/nix-community/home-manager/blob/af2beae5f0fae0a4310cc0e6aef2572f56090353/modules/programs/fish.nix#L43
     functions = {
+
+      pianissimo = {
+        description = "just check that the flake is valid, does not build";
+        body = ''
+          echo "Checking this host's flake..."
+          sudo nix flake check --impure --flake ${nixosConfFolder}/#(hostname)
+        '';
+      };
+
       piano = {
         description = "build NixOS and Home Manager, does not switch";
         body = ''
+          echo "Building NixOS..."
           sudo nixos-rebuild dry-build --show-trace --impure --flake ${nixosConfFolder}/#(hostname)
+          echo "Building Home Manager..."
           home-manager build --dry-run --show-trace --impure --flake ${nixosConfFolder}/#(whoami)
         '';
       };
@@ -53,7 +64,9 @@ in
       forte = {
         description = "build and switch NixOS and Home Manager";
         body = ''
+          echo "Building and switching NixOS..."
           sudo nixos-rebuild switch --impure --flake ${nixosConfFolder}/#(hostname)
+          echo "Building and switching Home Manager..."
           home-manager switch --impure --flake ${nixosConfFolder}/#(whoami)
         '';
       };
@@ -62,6 +75,7 @@ in
         description = "update flake lock, build and switch NixOS and Home Manager";
         body = ''
           sudo nix flake update --flake ${nixosConfFolder}
+          echo "Flake Updated!"
           forte
         '';
       };
