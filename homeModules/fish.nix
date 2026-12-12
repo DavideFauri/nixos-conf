@@ -47,7 +47,7 @@ in
         description = "just check that the flake is valid, does not build";
         body = ''
           echo "Checking this host's flake..."
-          sudo nix flake check --impure --flake ${nixosConfFolder}/#(hostname)
+          sudo nix flake check --impure
         '';
       };
 
