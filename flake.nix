@@ -62,7 +62,7 @@
       # MACHINES
       nixosConfigurations = {
 
-        figaro = nixpkgs.lib.nixosSystem {
+        framework = nixpkgs.lib.nixosSystem {
 
           specialArgs = {
             inherit inputs system; # expose flake inputs
@@ -74,7 +74,12 @@
           modules = [
             { nixpkgs.hostPlatform = system; }
             ./machines/common.nix
-            ./machines/figaro.nix
+            ./machines/common-client.nix # All laptops, desktops, etc.
+            ./machines/common-server.nix # All servers
+            ./machines/framework.nix
+            ./machines/figaro.nix # Factotum role
+            ./machines/terminus.nix # Network termination role
+            ./machines/aurora.nix # Media server role
           ];
         };
       };

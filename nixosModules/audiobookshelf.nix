@@ -1,13 +1,10 @@
-{ lib
-, config
-, ...
-}:
+{ lib, config, ... }:
 
 let
   libraryFolder = config.my-audiobookshelf.library_folder;
   parentFolders = path:
     let
-      parent = builtins.dirOf path;
+      parent = dirOf path;
     in
     if parent == path || parent == "/" then [ ] else [ parent ] ++ parentFolders parent; # explicitly exclude root from recursion, I shouldn't mess with it
 in
@@ -28,7 +25,7 @@ in
       };
       listen_port = lib.mkOption {
         default = 2283;
-        type = int;
+        type = uniq int;
         description = "Audiobookshelf server port";
       };
 

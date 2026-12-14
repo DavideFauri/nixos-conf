@@ -1,3 +1,4 @@
+.vscode/*
 # Ignore Work In Progress files
 WIP/*
 # It makes no sense to track the lock file

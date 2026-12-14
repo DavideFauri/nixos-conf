@@ -9,10 +9,9 @@
 
   # ****** DEFAULT PACKAGES ******
   environment.systemPackages = with pkgs; [
-    home-manager
-    git
-    #sops # secrets management
+    sops # secrets management
 
+    openssl
     htop
     nethogs
     tree
@@ -29,15 +28,6 @@
   # ****** NIXOS MODULES ******
   imports = [
     inputs.sops-nix.nixosModules.sops
-    inputs.home-manager.nixosModules.home-manager
-  ];
-
-  # ****** CACHIX CONFIGURATION ******
-  nix.settings.substituters = [
-    "https://smos.cachix.org"
-  ];
-  nix.settings.trusted-public-keys = [
-    "smos.cachix.org-1:YOs/tLEliRoyhx7PnNw36cw2Zvbw5R0ASZaUlpUv+yM="
   ];
 
   # ****** SECRETS ******
@@ -52,18 +42,18 @@
   };
 
   # ****** USERS ******
-  sops.secrets."users/davide/pass" = { neededForUsers = true; }; # https://github.com/mic92/sops-nix#setting-a-users-password
-  sops.secrets."users/davide/public-key" = { neededForUsers = true; };
+  sops.secrets."users/admin/pass" = { neededForUsers = true; }; # https://github.com/mic92/sops-nix#setting-a-users-password
+  sops.secrets."users/admin/public-key" = { neededForUsers = true; };
 
   users = {
     mutableUsers = false; # disallow creation of new users via nixos-rebuild switch, only allow via flake.nix
 
-    users.davide = {
-      isNormalUser = true;
-      homeMode = "0701"; # I need the execute bit on the home folder so it's traversable by services
-      description = "Davide";
-      hashedPasswordFile = config.sops.secrets."users/davide/pass".path;
-      openssh.authorizedKeys.keyFiles = [ config.sops.secrets."users/davide/public-key".path ];
+    users.admin = {
+      isSystemUser = true;
+      group = "users";
+      description = "Administrator user for all machines";
+      hashedPasswordFile = config.sops.secrets."users/admin/pass".path;
+      openssh.authorizedKeys.keyFiles = [ config.sops.secrets."users/admin/public-key".path ];
       shell = pkgs.fish;
       extraGroups = [
         "networkmanager" # can configure the network
@@ -74,8 +64,18 @@
 
   nix.settings.trusted-users = [
     "root"
-    "davide"
+    "admin"
   ];
+
+  # ****** NETWORKING ******
+  networking = {
+    networkmanager.enable = true;
+
+    nameservers = [
+      "1.1.1.1"
+      "9.9.9.9"
+    ];
+  };
 
   # ****** SSH ACCESS ******
   services.openssh = {
@@ -83,10 +83,15 @@
     authorizedKeysInHomedir = false; #if false, disable usage of $HOME/.shh/authorized_keys file. Only rely on users.users.<name>.openssh.authorizedKeys.keys
     settings = {
       PermitRootLogin = "no"; # root can login only via interactive keyboard
+      PasswordAuthentication = true;
+      AllowUsers = [ "admin" ];
     };
   };
 
   # ****** AUTO MAINTENANCE ******
+
+  # Enable firmware updating (command = fwupdmgr update)
+  services.fwupd.enable = true;
 
   system.autoUpgrade = {
     enable = true;

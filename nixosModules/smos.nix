@@ -10,6 +10,7 @@
     ./dyn_dns.nix
   ];
 
+  # ****** OPTIONS ******
   options = {
     my-smos-server = with lib.types; {
       enable = lib.mkEnableOption "my smos setup";
@@ -37,6 +38,7 @@
     };
   };
 
+  # ****** CONFIGURATION ******
   config = lib.mkIf config.my-smos-server.enable {
 
     # ****** API AND WEB SERVER ******
